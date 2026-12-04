@@ -1,38 +1,36 @@
 # Business Intelligence & Sales Analytics
 
-An end-to-end Business Intelligence project focused on retail sales analysis, database management, and data-driven business insights using Python, PostgreSQL, SQL, and Power BI.
+An end-to-end Business Intelligence and Sales Analytics project using Python, PostgreSQL, SQL, and Power BI to analyze retail sales data, identify business trends, and generate actionable insights.
 
-## 1. Project Overview
+## Project Overview
 
-This project analyzes a retail Superstore dataset to evaluate sales performance, profitability, customer segments, product categories, and regional trends.
+This project analyzes the Superstore retail dataset containing 9,994 sales records across different product categories, customer segments, and geographical regions.
 
-The objective is to transform raw retail data into meaningful business insights through data cleaning, relational database design, SQL analysis, Python visualizations, and interactive Business Intelligence reporting.
+The objective is to transform raw sales data into meaningful business insights through data cleaning, database management, SQL analysis, Python visualization, and an interactive Power BI dashboard.
 
-## 2. Technology Stack
+## Technology Stack
 
-| Technology | Application |
-|---|---|
-| Python | Data processing and analysis |
-| Pandas & NumPy | Data manipulation |
-| Matplotlib | Data visualization |
-| PostgreSQL | Relational database management |
-| SQL | Business queries and analytics |
-| Power BI | Interactive dashboard |
-| Git & GitHub | Version control and project hosting |
+- **Programming:** Python
+- **Database:** PostgreSQL
+- **Query Language:** SQL
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib, Seaborn
+- **Business Intelligence:** Power BI
+- **Version Control:** Git and GitHub
 
-## 3. Dataset
+## Dataset
 
-**Source:** [Superstore Sales Dataset – Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
+**Dataset:** Superstore Sales Dataset
 
-| Dataset Information | Value |
-|---|---:|
-| Total Records | 9,994 |
-| Total Columns | 21 |
-| Unique Orders | 5,009 |
-| Unique Customers | 793 |
-| Data Period | 2014–2017 |
+**Source:** [Kaggle – Superstore Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
 
-## 4. Project Structure
+- Total Records: 9,994
+- Total Columns: 21
+- Time Period: 2014–2017
+- Missing Values: 0
+- Duplicate Records: 0
+
+## Project Structure
 
 ```text
 Business_Intelligence_Sales_Analytics/
@@ -40,8 +38,6 @@ Business_Intelligence_Sales_Analytics/
 ├── dataset/
 │   ├── superstore.csv
 │   └── cleaned_superstore.csv
-│
-├── notebooks/
 │
 ├── src/
 │   ├── data_inspection.py
@@ -66,192 +62,215 @@ Business_Intelligence_Sales_Analytics/
 │   └── monthly_sales_trend.png
 │
 ├── dashboard/
+│   └── Business_Intelligence_Sales_Analytics.pbix
+│
 ├── screenshots/
+│   ├── power_bi_dashboard.png
+│   ├── power_bi_dashboard1.png
+│   ├── power_bi_dashboard2.png
+│   ├── power_bi_dashboard3.png
+│   └── power_bi_dashboard4.png
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## 5. Data Cleaning & Quality Assessment
+## Data Cleaning and Quality Analysis
 
-Performed data inspection and preprocessing using Python.
+The dataset was inspected and cleaned using Python and Pandas.
 
-Activities:
-- Checked missing values and duplicate records.
-- Converted date columns into appropriate date formats.
-- Standardized column names.
-- Corrected data types.
-- Validated numerical fields.
-- Exported the cleaned dataset for PostgreSQL integration.
+Key activities:
+- Dataset inspection and structural analysis.
+- Missing-value verification.
+- Duplicate-record detection.
+- Data type validation.
+- Date and numerical data processing.
+- Exporting the cleaned dataset for database analysis.
 
-**Data Quality Results**
+## Database Design – PostgreSQL
 
-| Check | Result |
-|---|---:|
-| Total Records | 9,994 |
-| Missing Values | 0 |
-| Duplicate Rows | 0 |
+PostgreSQL was used to store and analyze the cleaned retail sales data.
 
-## 6. PostgreSQL Database Design
+The database includes:
 
-Created a PostgreSQL database named `superstore_analytics`.
+- `staging_superstore` – Original cleaned dataset.
+- `fact_sales` – Sales transaction records.
+- `dim_customer` – Customer information.
+- `dim_product` – Product information.
+- `dim_geography` – Geographical information.
 
-Implemented a relational analytical structure consisting of:
-
-- `staging_superstore`
-- `fact_sales`
-- `dim_customer`
-- `dim_product`
-- `dim_geography`
-
-Database operations included:
+Additional database features:
 - Primary key implementation.
-- Foreign key constraints.
-- Database indexing.
-- Product dimension key resolution.
-- Analytical SQL queries.
-- Creation of the `vw_sales_performance` view.
+- Foreign key relationships.
+- Database constraints.
+- Indexing for analytical queries.
+- Analytical SQL views.
 
-**Data modeling note:** A surrogate product key was introduced because some source product IDs were associated with multiple product names. This preserved all source product records.
-
-## 7. SQL Business Analysis
+## SQL Analysis
 
 SQL queries were developed to analyze:
 
-- Product category performance.
-- Regional sales and profitability.
+- Sales and profit by product category.
+- Regional sales performance.
 - Monthly sales trends.
 - Customer segment performance.
-- Overall sales and profit metrics.
+- Overall business performance.
 
-## 8. Python Business Analysis
+## Python Analysis and Visualization
 
-Python was integrated directly with PostgreSQL using `psycopg2` and Pandas.
+Python was used for data analysis, database connectivity, reporting, and visualization.
 
-Analysis included:
-- Category-wise sales and profit.
-- Regional performance.
-- Customer segment analysis.
-- Automated CSV report generation.
+Key activities:
+- Connecting Python to PostgreSQL.
+- Extracting data using SQL queries.
+- Performing category, regional, and segment analysis.
+- Generating analytical CSV reports.
+- Creating sales performance visualizations.
 
-## 9. Key Business Metrics
+## Key Business Metrics
 
-| Business Metric | Result |
+| Metric | Result |
 |---|---:|
 | Total Sales | $2,297,201.07 |
 | Total Profit | $286,397.79 |
 | Total Orders | 5,009 |
 | Total Quantity Sold | 37,873 |
-| Overall Profit Margin | 12.47% |
+| Profit Margin | 12.47% |
+| Unique Customers | 793 |
 
-## 10. Key Business Insights
+## Key Business Insights
 
-**1. Technology leads sales and profitability**
+**1. Product Category Performance**
 
-Technology generated approximately $836K in sales and $145K in profit, making it the strongest product category.
+- Technology generated the highest sales and profit.
+- Office Supplies demonstrated strong profitability.
+- Furniture generated substantial sales but had a relatively low profit margin of approximately 2.49%.
 
-**2. Furniture has a profitability challenge**
+**2. Regional Performance**
 
-Furniture generated approximately $742K in sales but achieved only around 2.49% profit margin.
+- West was the highest-performing region by sales.
+- East was the second-highest-performing region.
+- South recorded the lowest overall sales.
 
-**3. Consumer segment contributes the highest revenue**
+**3. Customer Segment Analysis**
 
-Consumer customers generated approximately $1.16M in sales.
+- Consumer customers contributed the largest share of total sales.
+- Corporate and Home Office segments also contributed significantly to revenue.
 
-**4. Regional performance**
+**4. Business Recommendation**
 
-The West region generated the highest sales among the four geographical regions.
+Furniture profitability should be investigated to identify opportunities for improving pricing, discount strategies, and cost efficiency.
 
-These findings highlight opportunities for pricing optimization, profitability improvement, and targeted business strategies.
+## Power BI Dashboard
 
-## 11. Python Visualizations
+An interactive Power BI dashboard was developed to provide a visual overview of business performance.
 
-Generated visual reports using Matplotlib:
+### Dashboard Features
 
-- Sales by Product Category
-- Sales by Region
-- Monthly Sales Trend (2014–2017)
+- KPI Cards: Total Sales, Total Profit, Total Orders, Total Quantity, and Profit Margin.
+- Regional Sales Distribution.
+- Category-wise Revenue Performance.
+- Category-wise Profitability.
+- Interactive slicers for:
+  - Region
+  - Product Category
+  - Customer Segment
+  - Ship Mode
+  - Order Date
 
-Visualizations are available in the `analysis_reports/` directory.
+### Dashboard Preview
 
-## 12. Power BI Dashboard
+![Power BI Sales Analytics Dashboard](screenshots/power_bi_dashboard.png)
 
-**Status: In Progress**
+### Power BI Report
 
-Planned dashboard components:
+The complete Power BI report is available here:
 
-- Sales, profit, orders, quantity, and profit margin KPI cards.
-- Category-wise performance charts.
-- Regional sales analysis.
-- Monthly sales trend.
-- Customer segment analysis.
-- Interactive slicers and filters.
+`dashboard/Business_Intelligence_Sales_Analytics.pbix`
 
-The Power BI dashboard will be included in the `dashboard/` directory.
+## How to Run the Project
 
-## 13. How to Run the Project
-
-### Step 1: Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/jaisum147/Business-Intelligence-Sales-Analytics.git
 ```
 
-### Step 2: Create a virtual environment
+### 2. Navigate to the Project Directory
+
+```bash
+cd Business-Intelligence-Sales-Analytics
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Environment
+
+Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure PostgreSQL
+### 6. Configure PostgreSQL
 
-- Install PostgreSQL.
-- Create the `superstore_analytics` database.
-- Import the cleaned dataset.
-- Execute the SQL schema, constraints, and analytical scripts in the appropriate order.
+Install PostgreSQL and create a database named:
 
-### Step 5: Run Python scripts
+```sql
+CREATE DATABASE superstore_analytics;
+```
 
-Execute the scripts from the project root:
+Create the database tables using the SQL scripts and import the cleaned dataset into the staging table.
+
+Configure your local database connection in `src/database_connection.py`. Enter your own PostgreSQL credentials when prompted; do not commit passwords to GitHub.
+
+### 7. Run Python Scripts
 
 ```bash
 python src/data_inspection.py
+```
+
+```bash
 python src/data_quality_check.py
+```
+
+```bash
 python src/data_cleaning.py
+```
+
+```bash
 python src/sales_analysis.py
-python src/database_connection.py
+```
+
+Run the database analysis and visualization scripts after setting up the PostgreSQL database:
+
+```bash
 python src/database_analysis.py
+```
+
+```bash
 python src/create_visualizations.py
 ```
 
-**Note:** Configure database credentials locally. Never upload passwords or sensitive connection details to GitHub.
+## Project Objective
 
-## 14. Project Objective
+This project demonstrates practical skills in data analysis, relational database design, SQL querying, Python programming, data visualization, and business intelligence.
 
-This project demonstrates practical experience in:
-
-- Data cleaning and preprocessing.
-- Relational database design.
-- PostgreSQL and SQL analytics.
-- Python-based business analysis.
-- Data visualization.
-- Business Intelligence reporting.
+It showcases an end-to-end analytical workflow, from raw data processing to business insights and interactive dashboard development.
 
 ---
 
-**Project Category:** Data Analytics | Business Intelligence | Database Management
+**Author:** Jaisum Brahma
 
-**Status:** Power BI dashboard development in progress.
+**GitHub:** [jaisum147](https://github.com/jaisum147)
